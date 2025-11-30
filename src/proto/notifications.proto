@@ -1,0 +1,89 @@
+// Documentation : https://contentstack.atlassian.net/l/cp/evLNULgA
+
+syntax = "proto3";
+
+package api.notification;
+
+import "google/rpc/error_details.proto";
+import "google/rpc/status.proto";
+import "google/rpc/code.proto";
+
+service NotificationService {
+  rpc CreateNotification (NotificationRequest) returns (NotificationResponse);
+}
+
+enum Scope {
+  ORGANIZATION = 0;
+  STACK = 1;
+  USER = 2;
+}
+
+enum Vendor {
+  DE = 0;
+  CMA = 1;
+  MP = 2;
+}
+
+enum Product {
+  CONTENTSTACK = 0;
+  LAUNCH = 1;
+  AUTOMATION_HUB = 2;
+  PERSONALISATION = 3;
+  DEVELOPER_HUB = 4;
+  MARKETPLACE = 5;
+}
+
+enum Category {
+  INSIGHT = 0;
+  INFO = 1;
+  INVITE = 2;
+  REQUEST = 3;
+  UPDATE = 4;
+  ALERT = 5;
+  CONFIRMATION = 6;
+  MENTION = 7;
+}
+
+enum Template {
+  WEEKLY_DATA_SUMMARY = 0;
+  WEEKLY_CONTENT_SUMMARY = 1;
+  STACK_APP_REQUEST = 2;
+}
+
+message Notification{
+  string resource_uid = 1;
+  string title = 2;
+  optional string message = 3;
+  Scope scope = 4;
+  Vendor vendor = 5;
+  Product product = 6;
+  Category category = 7;
+  string cta = 8;
+  optional Template template = 9;
+  optional TemplateVariables template_variables = 10;
+}
+
+message TemplateVariables {
+  // WEEKLY DATA SUMMARY
+  optional string apirequest = 1;
+  optional string bandwidth = 2;
+  
+  // WEEKLY CONTENT SUMMARY
+  optional string totalEntryCount = 3;
+  optional string largestStack = 4;
+  optional string largestStackEntryCount = 5;
+
+  // STACK APP REQUEST
+  optional string userName = 6;
+  optional string appName = 7;
+  optional string stackName = 8;
+}
+
+message NotificationRequest {
+  Notification notification = 1;
+}
+  
+message NotificationResponse {
+  google.rpc.Status status = 1;
+  optional google.rpc.BadRequest error = 2;
+}
